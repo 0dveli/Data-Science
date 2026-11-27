@@ -1,0 +1,9 @@
+# 测试环境：Python 3.9.25（conda env: regionCLIP）
+# 已验证版本：
+#   torch 2.7.1+cu128, numpy 2.0.2, pandas 2.3.3, scipy 1.13.1
+# 绘图脚本 make_figures.py 在 matplotlib 3.10.9 环境下验证通过。
+torch>=2.0
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7

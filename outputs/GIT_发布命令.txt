@@ -1,0 +1,74 @@
+========================================
+GitHub 发布命令清单（请在确认后自行执行）
+========================================
+
+说明：
+- 以下命令尚未执行。本清单不包含任何自动推送动作。
+- 请在 Git Bash / PowerShell 中逐条执行；<user>、<repo> 请替换为你自己的信息。
+- 当前机器未安装 gh 命令行工具，因此采用「网页新建仓库 + git remote add」的方式。
+- data/ 约 173MB，最大单文件 82MB（低于 GitHub 100MB 上限），首次推送会比较慢。
+
+----------------------------------------
+1. 进入项目目录并初始化仓库
+----------------------------------------
+cd "F:/DataSource/Project"
+git init
+
+----------------------------------------
+2. 逐个添加要发布的文件（不含 .idea、output/、日志等）
+----------------------------------------
+git add .gitignore README.md LICENSE requirements.txt
+git add solution.py data_pipeline.py make_figures.py experiment.py
+git add submission.csv
+git add paper/paper.pdf "paper/论文.docx"
+git add "多模态情感识别论文_图表与复现材料.zip"
+git add data/IDs.pkl data/Speakers.pkl data/audio_features.pkl data/text_features.pkl data/visual_features.pkl
+git add data/readme.txt data/test_ids.csv data/train_ids.csv data/train_label.pkl
+git add "data/提交要求_评测标准.png" "data/数据说明.png" "data/最终数据.zip"
+git add outputs/tables outputs/figures
+
+# 检查即将提交的内容（确认没有漏文件、没有多余文件）
+git status --short
+
+# 如果你已经执行过上面的 add，但 git status 里还看到未暂存项，只需补充这三条：
+git add paper/
+git add "论文.docx"
+git add "outputs/GIT_发布命令.txt"
+
+----------------------------------------
+3. 本地提交
+----------------------------------------
+git commit -m "Initial release: multimodal emotion recognition code, paper and data"
+
+----------------------------------------
+4. 在 GitHub 网页新建公开仓库
+----------------------------------------
+打开 https://github.com/new
+仓库名建议：multimodal-emotion-recognition
+不要勾选 "Add a README" / "Add .gitignore" / "Add a license"（本地已创建）。
+创建后复制仓库地址，例如：https://github.com/<user>/<repo>.git
+
+----------------------------------------
+5. 连接远程仓库并推送
+----------------------------------------
+git remote add origin https://github.com/<user>/<repo>.git
+git branch -M main
+git push -u origin main
+
+----------------------------------------
+备选：如果你之后安装了 gh，可用命令行建库替代第 4、5 步
+----------------------------------------
+gh auth login
+gh repo create <repo> --public --source=. --remote=origin
+git branch -M main
+git push -u origin main
+
+----------------------------------------
+注意事项
+----------------------------------------
+- 论文封面含真实姓名与学号，公开仓库会公开展示，请确认你接受这一点。
+- 当前 git 提交身份为 DTXR <15430703+DTXR@user.noreply.gitee.com>，
+  如希望用其他名字/邮箱，推送前先执行：
+  git config user.name "你的名字"
+  git config user.email "你的邮箱"
+- 若推送因大文件失败，可考虑把 data/ 改用 Git LFS 或不入库。

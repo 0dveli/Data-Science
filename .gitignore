@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# 编辑器 / 工具目录（不入库）
+.idea/
+.vscode/
+.workbuddy/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+test.py
+outputs/.mplconfig*/
+outputs/.mplconfig2/
+outputs/.mplconfig3/
+
+# 未纳入本次发布的中间产物（约 300MB，含个人路径引用）
+output/
+
+# 凭据与隐私
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.txt
+secrets.*
+
+# 说明：本次按用户要求把 data/ 下的 .pkl 与 最终数据.zip 一并入库，
+# 因此刻意不忽略 *.pkl、*.zip 和 data/。最大单文件 82MB，低于 GitHub 100MB 上限。
